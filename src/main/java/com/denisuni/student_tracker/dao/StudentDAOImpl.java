@@ -60,5 +60,13 @@ public class StudentDAOImpl implements StudentDAO {
         return theQuery.getResultList();
     }
 
+    @Override
+    @Transactional
+    public void update(Student theStudent) {
+        //Update the Student in DB
+        entityManager.merge(theStudent);
+
+    }
+
 
 }
