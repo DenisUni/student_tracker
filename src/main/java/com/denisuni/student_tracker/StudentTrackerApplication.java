@@ -20,14 +20,33 @@ public class StudentTrackerApplication {
 	@Bean
 	public CommandLineRunner commandLineRunner(StudentDAO studentDAO) {
 		return runner -> {
-		//createStudent(studentDAO);
-		//createMultiplStudents(studentDAO);
-		//readStudent(studentDAO);
-        // queryForStudents(studentDAO);
-		//queryForStudentsByLastName(studentDAO);
-			updateStudent(studentDAO);
+			//createStudent(studentDAO);
+			//createMultiplStudents(studentDAO);
+			//readStudent(studentDAO);
+			// queryForStudents(studentDAO);
+			//queryForStudentsByLastName(studentDAO);
+			// updateStudent(studentDAO);
+			//deleteStudent(studentDAO);
+			deleteAllStudents(studentDAO);
+			
 		};
 	}
+
+    private void deleteAllStudents(StudentDAO studentDAO) {
+
+		System.out.println("Deleting all Students");
+		int numRowsDeleted = studentDAO.deleteAll();
+		System.out.println("Deleted " + numRowsDeleted + " students");
+
+    }
+
+    private void deleteStudent(StudentDAO studentDAO) {
+        int studentId = 3;
+
+		System.out.println("Deleting student with id "+ studentId);
+
+		studentDAO.delete(studentId);
+    }
 
     private void updateStudent(StudentDAO studentDAO) {
         //retrieve student based on the id: primary key
