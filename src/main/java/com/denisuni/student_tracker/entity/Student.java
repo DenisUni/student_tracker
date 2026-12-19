@@ -2,6 +2,7 @@ package com.denisuni.student_tracker.entity;
 
 import jakarta.persistence.*;
 
+//POJO Class
 
 @Entity
 @Table(name="student")
