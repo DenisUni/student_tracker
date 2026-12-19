@@ -8,6 +8,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.Bean;
 
+import java.util.List;
+
 @SpringBootApplication
 public class StudentTrackerApplication {
 
@@ -18,9 +20,77 @@ public class StudentTrackerApplication {
 	@Bean
 	public CommandLineRunner commandLineRunner(StudentDAO studentDAO) {
 		return runner -> {
-		createStudent(studentDAO);
+		//createStudent(studentDAO);
+		//createMultiplStudents(studentDAO);
+		//readStudent(studentDAO);
+
+        // queryForStudents(studentDAO);
+			
+		queryForStudentsByLastName(studentDAO);
 		};
 	}
+
+    private void queryForStudentsByLastName(StudentDAO studentDAO) {
+        //get a list of students
+		List<Student> theStudents = studentDAO.findByLastName("Zack");
+
+		//display list of students
+		for(Student tempStudent : theStudents){
+
+			System.out.println(tempStudent);
+
+		}
+
+    }
+
+
+    private void queryForStudents(StudentDAO studentDAO) {
+       // get a list of students
+		List<Student> theStudents = studentDAO.findAll();
+
+
+		//display list of student
+		for(Student tempStudent : theStudents){
+            System.out.println(tempStudent);
+
+		}
+
+    }
+
+    private void readStudent(StudentDAO studentDAO) {
+        //create a student object
+		Student tmpStudent1 = new Student("Denis", "Uni" , "denisuni@gmail.com");
+		//save the student
+		studentDAO.save(tmpStudent1);
+
+		//display id of the saved student
+		int theId = tmpStudent1.getId();
+		System.out.println("Saved student. Generated id: " + theId);
+		//retrieve student based ob the id:primary key
+		System.out.println("Retrieving student with id: "+theId);
+		Student myStudent = studentDAO.findById(theId);
+		// display student
+		System.out.println("Found out the Student: " + myStudent);
+
+    }
+
+    private void createMultiplStudents(StudentDAO studentDAO) {
+
+		//create multiple students
+		System.out.println("Creating 3 student objects ...");
+		Student tmpStudent1 = new Student("Denis", "Uni" , "denisuni@gmail.com");
+		Student tmpStudent2 = new Student("Danil", "Zack" , "Danil@gmail.com");
+		Student tmpStudent3 = new Student("Habib", "Müller" , "Habib@gmail.com");
+
+		// save the student objects
+		System.out.println("Saving the student ...");
+		studentDAO.save(tmpStudent1);
+		studentDAO.save(tmpStudent2);
+		studentDAO.save(tmpStudent3);
+		//
+
+
+    }
 
     private void createStudent(StudentDAO studentDAO) {
     	//create the student object

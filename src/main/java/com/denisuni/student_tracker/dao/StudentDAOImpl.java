@@ -2,9 +2,12 @@ package com.denisuni.student_tracker.dao;
 
 import com.denisuni.student_tracker.entity.Student;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 @Repository
 public class StudentDAOImpl implements StudentDAO {
@@ -27,8 +30,35 @@ public class StudentDAOImpl implements StudentDAO {
 
     }
 
+    @Override
+    public Student findById(Integer id) {
+        return entityManager.find(Student.class, id);
+    }
 
+    @Override
+    public List<Student> findAll() {
 
+        //create query
+        //From Student -> Student is the name of Java Class, don't table name.
+        TypedQuery<Student>  theQuery = entityManager.createQuery("From Student order by id", Student .class);
+
+        //return query results
+        return theQuery.getResultList();
+    }
+
+    @Override
+    public List<Student> findByLastName(String theLastName) {
+        //create query
+        // JPQL Named Parameters are prefixed with a colon ":"
+        TypedQuery<Student> theQuery = entityManager.createQuery(
+                "From Student WHERE lastName =:theData", Student.class);
+
+        // set query parameters
+        theQuery.setParameter("theData", theLastName);
+
+        //return query results
+        return theQuery.getResultList();
+    }
 
 
 }
