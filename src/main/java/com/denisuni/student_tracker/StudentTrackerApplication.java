@@ -21,13 +21,14 @@ public class StudentTrackerApplication {
 	public CommandLineRunner commandLineRunner(StudentDAO studentDAO) {
 		return runner -> {
 			//createStudent(studentDAO);
-			//createMultiplStudents(studentDAO);
+			createMultiplStudents(studentDAO);
 			//readStudent(studentDAO);
 			// queryForStudents(studentDAO);
 			//queryForStudentsByLastName(studentDAO);
 			// updateStudent(studentDAO);
 			//deleteStudent(studentDAO);
-			deleteAllStudents(studentDAO);
+			//deleteAllStudents(studentDAO);
+
 			
 		};
 	}
