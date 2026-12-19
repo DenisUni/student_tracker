@@ -36,7 +36,6 @@ public class StudentTrackerApplication {
 		Student myStudent =  studentDAO.findById(studentId);
 
 		//change first name to "John"
-
 		System.out.println("Updating student ...");
 		myStudent.setFirstName("John");
 
