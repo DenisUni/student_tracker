@@ -24,10 +24,13 @@ public class StudentDAOImpl implements StudentDAO {
 
     //implement save method
     @Override
-    @Transactional
-    public void save(Student theStudent){
-        entityManager.persist(theStudent);
+//    @Transactional -> in service layer
+    public Student save(Student theStudent){
+        //if new id == 0 then save/insert else update
+        Student dbStudent = entityManager.merge(theStudent);
 
+        //entityManager.persist(theStudent);
+        return dbStudent;   //it has updated id from the database (in case of insert)
     }
 
     @Override
@@ -62,16 +65,9 @@ public class StudentDAOImpl implements StudentDAO {
         return theQuery.getResultList();
     }
 
-    @Override
-    @Transactional
-    public void update(Student theStudent) {
-        //Update the Student in DB
-        entityManager.merge(theStudent);
-
-    }
 
     @Override
-    @Transactional
+   // @Transactional -> in service Layer
     public void delete(Integer id) {
         //retrieve the student
         Student theStudent = entityManager.find(Student.class, id);

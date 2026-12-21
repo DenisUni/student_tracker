@@ -17,7 +17,7 @@ public class StudentTrackerApplication {
 		SpringApplication.run(StudentTrackerApplication.class, args);
 	}
 
-	@Bean
+	/*@Bean
 	public CommandLineRunner commandLineRunner(StudentDAO studentDAO) {
 		return runner -> {
 			//createStudent(studentDAO);
@@ -31,7 +31,7 @@ public class StudentTrackerApplication {
 
 			
 		};
-	}
+	}*/
 
     private void deleteAllStudents(StudentDAO studentDAO) {
 
@@ -60,7 +60,7 @@ public class StudentTrackerApplication {
 		myStudent.setFirstName("John");
 
 		//update the student
-		studentDAO.update(myStudent);
+		studentDAO.save(myStudent);
 
 		//display the update student
 		System.out.println("Updating student: "+myStudent);
