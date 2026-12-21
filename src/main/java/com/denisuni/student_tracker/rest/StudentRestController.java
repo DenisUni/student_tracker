@@ -1,6 +1,7 @@
 package com.denisuni.student_tracker.rest;
 
 
+import com.denisuni.student_tracker.dao.StudentDAO;
 import com.denisuni.student_tracker.entity.Student;
 import jakarta.annotation.PostConstruct;
 import org.springframework.http.HttpStatus;
@@ -13,7 +14,14 @@ import java.util.List;
 @RestController
 @RequestMapping("/api")
 public class StudentRestController {
+
+    private StudentDAO studentDAO;
     private List<Student> theStudents ;
+
+    public StudentRestController(StudentDAO theStudentDAO){
+        studentDAO = theStudentDAO;
+    }
+
 
     //define endpoint for "/stundets" - return a list of students
 
@@ -42,16 +50,9 @@ public class StudentRestController {
     }
 
 
-
-
-
-
-
     @GetMapping("/students")
     public List<Student> getStudents(){
-
-
-        return theStudents;
+        return studentDAO.findAll();
     }
 }
 

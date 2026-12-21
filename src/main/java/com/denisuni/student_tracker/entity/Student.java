@@ -26,7 +26,7 @@ public class Student {
 
     //define constructors
 
-    public Student(){}
+    public Student(){} //No argument constructor. Spring need it
 
     public Student(String firstName, String lastName, String email) {
         this.firstName = firstName;

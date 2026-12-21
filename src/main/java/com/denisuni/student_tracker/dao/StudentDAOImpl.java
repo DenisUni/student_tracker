@@ -17,8 +17,8 @@ public class StudentDAOImpl implements StudentDAO {
 
     //inject entity manager using constructor injection
     @Autowired
-    public StudentDAOImpl(EntityManager entityManager) {
-        this.entityManager = entityManager;
+    public StudentDAOImpl(EntityManager theEntityManager) {
+        entityManager = theEntityManager;
     }
 
 
@@ -35,6 +35,7 @@ public class StudentDAOImpl implements StudentDAO {
         return entityManager.find(Student.class, id);
     }
 
+
     @Override
     public List<Student> findAll() {
 
@@ -48,7 +49,8 @@ public class StudentDAOImpl implements StudentDAO {
 
     @Override
     public List<Student> findByLastName(String theLastName) {
-        //create query
+        //create a query
+
         // JPQL Named Parameters are prefixed with a colon ":"
         TypedQuery<Student> theQuery = entityManager.createQuery(
                 "From Student WHERE lastName =:theData", Student.class);
