@@ -9,9 +9,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import tools.jackson.databind.json.JsonMapper;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api")
@@ -19,27 +21,16 @@ public class StudentRestController {
 
     private StudentService studentService;
 
-    private List<Student> theStudents ;
+    private JsonMapper jsonMapper; // -> for PATCH
+
 
     @Autowired
-    public StudentRestController(StudentService theStudentService){
+    public StudentRestController(StudentService theStudentService, JsonMapper theJsonMapper){
         studentService = theStudentService;
+        jsonMapper = theJsonMapper;
     }
 
-    /*
-    //define endpoint for "/stundets" - return a list of students
 
-    @PostConstruct
-    public void loadData(){
-
-        theStudents = new ArrayList<>();
-        theStudents.add(new Student("DDDenis" , "GGGG" , "ddddenisgggg@abc.com"));
-        theStudents.add(new Student("Finn" , "LLL" , "finnLLL@abc.com"));
-        theStudents.add(new Student("Ulrich" , "RRR" , "ulrichrrr@abc.com"));
-    }
-
-    //define endpoint or "/students/{studentId}" - return student at index
-*/
     @GetMapping("/students/{studentId}") //{studentId} ==  int studentId
     public Student getStudent(@PathVariable int studentId){
         // just index into the list
@@ -83,6 +74,27 @@ public class StudentRestController {
         Student dbStudent = studentService.save(theStudent);
 
         return dbStudent;    // -> It has the latest updates from the database
+
+    }
+
+    @PatchMapping("/students/{studentId}")
+    public Student patchStudent(@PathVariable int studentId,
+                                @RequestBody Map<String, Object> patchPayload){
+
+        Student tempStudent = studentService.findById(studentId);
+
+        if(tempStudent == null){
+            throw new StudentNotFoundException("Student id not found - " + studentId);
+        }
+        //throw exception if request body contains "id" key
+        if(patchPayload.containsKey("id"))
+            throw new RuntimeException("Student id not allowed in request body");
+
+        Student patchedStudent = jsonMapper.updateValue(tempStudent, patchPayload);
+
+        Student dbStudent = studentService.save(patchedStudent);
+
+        return dbStudent;
 
     }
 
