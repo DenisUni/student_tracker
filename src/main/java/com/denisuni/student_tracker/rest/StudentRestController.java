@@ -98,6 +98,24 @@ public class StudentRestController {
 
     }
 
+    @DeleteMapping("/students/{studentId}")
+    public String deleteStudent(@PathVariable int studentId){
+        Student tempStudent = studentService.findById(studentId);
+
+        // throw exception if null
+
+        if(tempStudent == null){
+            throw new StudentNotFoundException("Student id not found - " + studentId);
+        }
+
+        studentService.delete(studentId);
+
+        return "Deleted student id - " + studentId;
+
+
+    }
+
+
 
 
 
