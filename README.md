@@ -1,28 +1,19 @@
 # Student Tracker
 
-Student Tracker is a RESTful Spring Boot application for managing student records in a MySQL database.
+A RESTful Spring Boot application for creating, reading, updating, and deleting student records in a MySQL database.
+
 
 ## Technology Stack
 
-- Java 25
 - Spring Boot 4.2.0
-- Spring MVC
-- Spring Data JPA and Hibernate
+- Spring Web MVC
+- Spring Data JPA
+- Hibernate
+- MySQL Connector/J
 - Jakarta Persistence
-- MySQL
-- Maven Wrapper
-
-## Features
-
-- Create, read, update, and persist student records
-- DAO and service layers backed by JPA `EntityManager`
-- REST API for listing, retrieving, creating, and updating students
-- Global REST exception handling
-- Environment-based database credentials
 
 
-
-## Run
+## Run the Application
 
 ```bash
 ./mvnw spring-boot:run
@@ -37,9 +28,13 @@ The API is available at `http://localhost:8080`.
 | `GET` | `/api/students` | Get all students |
 | `GET` | `/api/students/{studentId}` | Get a student by ID |
 | `POST` | `/api/students` | Create a student |
-| `PUT` | `/api/students` | Update a student |
+| `PUT` | `/api/students` | Replace a student's data |
+| `PATCH` | `/api/students/{studentId}` | Partially update a student |
+| `DELETE` | `/api/students/{studentId}` | Delete a student |
 
-Example create request:
+### Example Requests
+
+Create a student:
 
 ```bash
 curl -X POST http://localhost:8080/api/students \
@@ -51,7 +46,7 @@ curl -X POST http://localhost:8080/api/students \
   }'
 ```
 
-Example update request:
+Update a student:
 
 ```bash
 curl -X PUT http://localhost:8080/api/students \
@@ -60,22 +55,37 @@ curl -X PUT http://localhost:8080/api/students \
     "id": 1,
     "firstName": "Denis",
     "lastName": "Uni",
-    "email": "updated.example@example.com"
+    "email": "updated@example.com"
   }'
 ```
 
-Unknown student IDs return a `404` response. Invalid or other server-side request errors return a `400` response through the centralized exception handler.
+Partially update a student:
+
+```bash
+curl -X PATCH http://localhost:8080/api/students/1 \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "new@example.com"
+  }'
+```
+
+Delete a student:
+
+```bash
+curl -X DELETE http://localhost:8080/api/students/1
+```
+
+Unknown student IDs return HTTP `404` with a JSON error response. Other request errors return HTTP `400` through the centralized exception handler.
 
 ## Project Structure
 
 ```text
-src/main/java
-└── com/denisuni/student_tracker
-    ├── dao                 # Database access
-    ├── entity              # JPA entities
-    ├── rest                # REST controller and exception handling
-    ├── service             # Business logic
-    └── StudentTrackerApplication.java
+src/main/java/com/denisuni/student_tracker
+├── dao                 # Spring Data JPA repository
+├── entity              # JPA Student entity
+├── rest                # REST controller and exception handling
+├── service             # Student service interface and implementation
+└── StudentTrackerApplication.java
 ```
 
 ## Tests

@@ -1,7 +1,6 @@
 package com.denisuni.student_tracker.rest;
 
 
-import com.denisuni.student_tracker.dao.StudentDAO;
 import com.denisuni.student_tracker.entity.Student;
 import com.denisuni.student_tracker.service.StudentService;
 import jakarta.annotation.PostConstruct;
